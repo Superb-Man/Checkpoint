@@ -120,6 +120,8 @@ checkpoint() {
     }
 
     if (flag == 1) {
+        signal(SIGUSR2, signal_handler);
+        flag = 0;
         return;
     } else {
         flag++;
