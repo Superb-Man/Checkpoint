@@ -5,14 +5,14 @@ CFLAGS = -g3 -O0
 
 all: libcheckpoint.so test restore
 
-libcheckpoint.so: cp.c
-	$(CC) $(CFLAGS) -fPIC -shared -o libcheckpoint.so cp.c
+libcheckpoint.so: cp.c maps.c ckpt.h
+	$(CC) $(CFLAGS) -fPIC -shared -o libcheckpoint.so cp.c maps.c
 
 test: test.c
 	$(CC) $(CFLAGS) -o test test.c
 
-restore: restart.c
-	$(CC) $(CFLAGS) -static -fno-stack-protector -W -o restore restart.c
+restore: restart.c Makefile
+	$(CC) $(CFLAGS) -static -fno-stack-protector -W -Wl,-Ttext-segment=0x05000000 -o restore restart.c
 
 run: all
 	LD_PRELOAD=$(CURDIR)/libcheckpoint.so ./test

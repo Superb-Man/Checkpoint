@@ -224,8 +224,7 @@ restore(char* filename) {
 
 int
 main(int argc, char *argv[]) {
-
-    printf("Process ID : %d\n", getpid());
+    printf("PID is : %d\n", getpid());
     if (argc != 2) {
         printf("Usage: %s CHECKPOINT_IMAGE\n", argv[0]);
         return 1;
