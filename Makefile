@@ -5,8 +5,8 @@ CFLAGS = -g3 -O0
 
 all: libcheckpoint.so test restore
 
-libcheckpoint.so: cp.c
-	$(CC) $(CFLAGS) -fPIC -shared -o libcheckpoint.so cp.c
+libcheckpoint.so: cp.c maps.c ckpt.h
+	$(CC) $(CFLAGS) -fPIC -shared -o libcheckpoint.so cp.c maps.c
 
 test: test.c
 	$(CC) $(CFLAGS) -o test test.c
