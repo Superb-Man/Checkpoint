@@ -244,3 +244,4 @@ main(int argc, char *argv[]) {
 
     restore(checkpoint_image);
     return 0;
+}

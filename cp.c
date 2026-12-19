@@ -88,6 +88,12 @@ checkpoint() {
 
         if (!parse_mem(line, &mr))
             continue;
+            
+        unsigned long long start = (unsigned long long)mr.start_addr;
+        unsigned long long end = (unsigned long long)mr.end_addr;
+
+        if (start >= 0x05000000 && end <= 0x05400000)
+            continue;
 
         if (!mr.is_r) // memory region not readable
             continue;

@@ -11,8 +11,8 @@ libcheckpoint.so: cp.c maps.c ckpt.h
 test: test.c
 	$(CC) $(CFLAGS) -o test test.c
 
-restore: restart.c
-	$(CC) $(CFLAGS) -static -fno-stack-protector -W -o restore restart.c
+restore: restart.c Makefile
+	$(CC) $(CFLAGS) -static -fno-stack-protector -W -Wl,-Ttext-segment=0x05000000 -o restore restart.c
 
 run: all
 	LD_PRELOAD=$(CURDIR)/libcheckpoint.so ./test
